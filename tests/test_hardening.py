@@ -140,8 +140,10 @@ class HardeningTests(unittest.TestCase):
             self.assertEqual(timed.status, "runner_error")
             self.assertNotIn("unit-test-key", timed.error or "")
         finally:
-            if old_url is not None: os.environ["CURBSENSE_MODEL_URL"] = old_url
-            if old_key is not None: os.environ["CURBSENSE_API_KEY"] = old_key
+            if old_url is not None:
+                os.environ["CURBSENSE_MODEL_URL"] = old_url
+            if old_key is not None:
+                os.environ["CURBSENSE_API_KEY"] = old_key
 
     def test_repeated_grade_hash_is_identical(self):
         task = self.tasks["CS-001"]

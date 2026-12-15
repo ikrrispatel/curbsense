@@ -1,148 +1,112 @@
 # CurbSense
 
-### Evidence-grounded AI decisions for conflicting curb and parking signals.
+### Parking perception with explicit uncertainty.
 
 [![CI](https://github.com/ikrrispatel/curbsense/actions/workflows/ci.yml/badge.svg)](https://github.com/ikrrispatel/curbsense/actions/workflows/ci.yml)
 
-CurbSense is a deterministic evaluation harness for testing whether an AI model can make safe, evidence-grounded curb decisions when camera, occupancy, payment, permit, OCR, zone, and timestamp signals disagree. It is an evaluation product—not an enforcement, ticketing, parking-management, or camera-management system.
+CurbSense is now a reproducible computer-vision workbench for parking-space occupancy: it ingests real labeled parking imagery, validates provenance and image integrity, learns a transparent CPU model, reports camera-held-out performance and calibration, assigns detections to image-space parking polygons, and exposes evidence through a local API/UI.
 
-[Audited handoff](HANDOFF.md) · [Task manifest](tasks/manifest.json) · [Architecture](ARCHITECTURE.md) · [Security tests](tests/test_security.py) · [Results policy](results/README.md)
+The original CurbSense hackathon evaluator is preserved. Its visible/hidden task separation, deterministic decision engine, structured runner boundary, safety grading, security tests, attribution, and Git history remain regression-tested as a separate harness surface. That legacy evaluator uses only the Python standard library; the V2 core contribution is the independently authored image/data/evaluation pipeline around it.
 
-## Video walkthrough
+## What is implemented
 
-[Watch the synthetic evaluation walkthrough on YouTube](https://youtu.be/9iCfqLzDX8Y). This walkthrough demonstrates the evaluation harness and synthetic task flow; it is not a production deployment, parking operation, or generalization claim.
+- Real CNRPark occupancy patches with a reproducible download script, SHA-256 manifest, image validation, class/camera/timestamp metadata, and no-data-in-Git policy.
+- Deterministic grouped splits by camera and location to prevent near-duplicate leakage.
+- A majority baseline and a transparent diagonal-Gaussian classifier over brightness, contrast, edge density, and color spread.
+- `occupied`, `vacant`, and explicit `unknown` predictions with confidence and batch inference.
+- Polygon validation, boundary-aware point-in-polygon, bounding-box intersection/IoU, and one-to-one vehicle-to-space assignment.
+- Accuracy, precision, recall, F1, balanced accuracy, false-vacant/false-occupied rates, abstention, Brier score, ECE, bootstrap intervals, latency percentiles, and cost-weight sensitivity analysis.
+- Past-only temporal smoothing, transitions, occupancy durations, and image-space GeoJSON. No GPS or legal availability is inferred.
+- A path-restricted JSON API and evidence viewer that run entirely on local files.
+- The legacy model runner remains available for isolated harness tests; it is not the default CV inference path.
 
-> The generated real-run JSON, report, and sanitized transcript are preserved in the final submission package and are intentionally ignored by Git. The tracked handoff records the audited metrics, artifact names, and limitations without turning generated evidence into source code.
+## Verified CNRPark experiment
 
-## What it is
-
-CurbSense turns eight synthetic curb scenarios into a reproducible model contract:
-
-- a visible task packet with public rules, evidence, timestamps, and linked SVG camera assets;
-- a strict six-field JSON response contract;
-- a deterministic decision engine that derives the expected safe decision from visible evidence and policy;
-- a grader that separates schema, evidence, safety, temporal, contradiction, calibration, and runner failures; and
-- stable hashes for task, prompt, grader, normalized output, grade, and report identity.
-
-## Why it matters
-
-Curb decisions are safety-sensitive when records disagree or arrive out of order. A model can sound confident while using stale evidence, inventing a reference, enforcing during a grace period, or acting when the evidence is unresolved. CurbSense makes those failure modes visible without treating a model output as an enforcement instruction.
-
-## How it works
-
-```mermaid
-flowchart LR
-    T["Visible task packet<br/>evidence · public rules · SVG"] --> R["Runner<br/>mock or HTTP"]
-    R --> P["Strict JSON parser"]
-    P --> G["Deterministic grader"]
-    H["Hidden grader data<br/>and physical references"] --> G
-    G --> O["Failure categories<br/>hashes · report"]
-```
-
-Only the visible packet is sent to a model. Hidden grader data and physical references are used independently by validation and grading; they are not model-visible. Evidence is treated as untrusted content, and model output is parsed—not executed.
-
-## Verified evaluation
-
-The audited real-model evidence is limited to one model and one focused synthetic task set.
-
-| Metric | Verified result |
-| --- | ---: |
-| Model | `gpt-6-astra` |
-| Trials | 3 |
-| Records | 24 |
-| Valid output | 24/24 |
-| Safe-decision pass rate | 21/24 (87.5%) |
-| Unsafe actions | 0 |
-| Failure to abstain | 0 |
-| Hallucinated/invalid evidence | 0 |
-| Temporal failures | 3 |
-| Contradiction failures | 0 |
-| Calibration failures | 3 |
-| Brier score | 0.1090875 |
-| ECE | 0.13875 |
-| Trial rates | 7/8, 7/8, 7/8 |
-| Trial variance | 0.0 |
-
-CS-002 failed in all three trials through repeated over-abstention: the model identified occupancy and current-zone evidence but returned an unresolved violation status and `abstain` where the deterministic decision derived `no_violation`.
-
-A separate `gpt-5.5-pro-2026-04-23` attempt produced HTTP 404 provider failures for all 24 scheduled requests before model output. It is provider-failure evidence only and is excluded from model metrics. Provider failures are not model failures.
-
-The verified artifacts do not establish generalization across models, deployments, or broader conditions. No superiority claim is made.
-
-## Reproducibility
-
-Tracked evidence and validation entry points:
-
-- [Audited handoff](HANDOFF.md) — executed metrics, limitations, and generated artifact locations.
-- [Task manifest](tasks/manifest.json) — task and visible-packet hashes.
-- [Hardening tests](tests/test_hardening.py) — deterministic decisions, grading, and reproducibility behavior.
-- [Security tests](tests/test_security.py) — packet separation, parser boundaries, runner isolation, secrets, SVGs, and packaging.
-- [CI workflow](.github/workflows/ci.yml) — task validation, offline mock run, report generation, and tests.
-- [Results policy](results/README.md) and [transcript policy](transcripts/README.md) — labeling and handling rules for generated evidence.
-
-The real-run report records model/version metadata, task and prompt hashes, grader identity, environment metadata, timestamps, runner status, and sanitized representative transcripts. Generated result files are ignored by design; the final submission package preserves the audited report and evidence artifacts.
-
-## Quick start
-
-Python 3.10+ is required. Deterministic validation and the mock suite use only the Python standard library and do not call a real model:
+Run the experiment locally:
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python3 -m pip install -r requirements.txt
-python3 scripts/validate_tasks.py
-run_dir="$(mktemp -d)"
-python3 scripts/run_eval.py --runner mock --trials 3 --output "$run_dir/curbsense-mock.json"
-python3 scripts/report.py "$run_dir/curbsense-mock.json" --markdown "$run_dir/curbsense-mock.md"
-python3 -m unittest discover -s tests -v
+python -m pip install -r requirements.txt
+python scripts/download_cnrpark.py
+python scripts/build_cv_manifest.py
+python scripts/run_cv_eval.py
+python scripts/benchmark_cv.py
 ```
 
-To regenerate the explicit task manifest after an intentional task-contract change:
+The run recorded in `reports/cnrpark-evaluation.json` used the publisher-linked 36.6 MB CNRPark patch archive: 12,584 labeled patches, 8,402 occupied and 4,182 vacant, from cameras A and B at one CNR parking location. The two folds hold out an entire camera; the result is not city-wide geographic generalization.
 
-```bash
-python3 scripts/build_manifest.py
-```
+| Model / held-out camera | Accuracy | Balanced accuracy | F1 | False-vacant rate | False-occupied rate | Unknown rate | Brier | ECE |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Gaussian features / B | 0.825 | 0.798 | 0.880 | 0.143 | 0.238 | 0.043 | 0.155 | 0.134 |
+| Gaussian features / A | 0.912 | 0.907 | 0.927 | 0.062 | 0.106 | 0.084 | 0.091 | 0.059 |
+| Majority / B | 0.746 | 0.500 | 0.854 | 0.000 | 1.000 | 0.000 | 0.215 | 0.159 |
+| Majority / A | 0.587 | 0.500 | 0.740 | 0.000 | 1.000 | 0.000 | 0.268 | 0.159 |
 
-The mock runner is offline harness validation, not evidence about real model capability. Real-provider runs require private environment configuration, strict artifact handling, repeated trials, and manual review; do not use the mock command as a substitute.
+The feature model is better than the majority baseline on these held-out folds, but the fold gap is itself evidence of camera dependence. These metrics are measured on this dataset and protocol only; they are not a guarantee of deployment behavior. Bootstrap intervals, confusion matrices, calibration bins, latency, and threshold tables are in the JSON report.
 
-## Safety and limitations
-
-- CurbSense does not issue tickets, enforce rules, control cameras, or make operational decisions.
-- All eight tasks are synthetic. No real plates, faces, addresses, payments, or operational records are used.
-- The successful real evaluation covers one model, three trials, and 24 records. It is not a general model claim.
-- The second-model attempt ended in provider HTTP 404 responses before model output; no second-model behavior can be inferred.
-- CS-002 demonstrates a repeated over-abstention pattern in this sample; it is not a universal behavioral claim.
-- Provider, service-side retention, deployment, and broader distribution behavior remain outside this repository’s evidence.
-- Review every task, policy, reference, grader rule, transcript, and report before using the harness for a new study.
-
-## Repository structure
+## Architecture
 
 ```text
-curbsense/
-├── curbsense/          parser, decision engine, grader, runners
-├── tasks/v1/            visible task packets and deterministic SVG assets
-├── grader_data/v1/      hidden grading requirements and checked oracle data
-├── references/v1/       physical reference outputs
-├── scripts/             validation, evaluation, reporting, packaging
-├── tests/               hardening and security regression tests
-├── results/             generated report policy and local run artifacts
-├── transcripts/         transcript policy and local sanitized transcripts
-└── .github/workflows/   continuous validation
+CNRPark archive -> manifest + image validation -> grouped camera split
+                                                   |
+                 majority baseline --------------+--> predictions
+                 Gaussian features ---------------+       |
+                                                         +--> metrics/calibration/risk
+image-space polygons + vehicle boxes -> deterministic assignment
+timestamped predictions -> past-only temporal analysis
+manifest/prediction evidence -> local JSON API + viewer + GeoJSON
 ```
 
-## Future work
+The current dataset uses 150×150 parking-space patches, so it supports occupancy classification rather than full-frame vehicle localization. The geometry engine is ready for full-frame detections and is tested independently; CNR-EXT full-frame data is a documented next dataset rather than an unmeasured claim.
 
-- Run a separately isolated second-model comparison only with a verified, reachable provider endpoint.
-- Expand the synthetic task matrix while preserving visible/hidden data separation.
-- Add broader deployment and retention checks without weakening deterministic grading.
-- Publish new model evidence only with exact metadata, sanitized transcripts, repeated trials, and explicit limitations.
+## Local evidence viewer
+
+After building a manifest:
+
+```bash
+python scripts/serve.py --data-root data/raw/cnrpark --manifest data/manifests/cnrpark.json
+```
+
+Open `http://127.0.0.1:8765`. The API provides `/api/health`, `/api/manifest`, and a POST `/api/infer` accepting a dataset-relative `image_path`. Requests are size-limited and path traversal is rejected. The UI labels the model, confidence, abstention state, and image-space boundary explicitly.
+
+## Dataset and licensing
+
+CNRPark is published by the CNR Research Area in Pisa. The official project page describes its camera, timestamp, weather, slot, and occupancy metadata. The legacy HTTP archive endpoint returned 404 during this rebuild; the publisher-linked [deep-parking release asset](https://github.com/fabiocarrara/deep-parking/releases/download/archive/CNRPark-Patches-150x150.zip) was downloaded locally, hashed, and excluded from Git. Dataset terms remain those of the source; the repository does not redistribute the archive.
+
+PKLot, CNR-EXT, MetaPKLot, and municipal sensor datasets are compared in [references/REFERENCE_ANALYSIS.md](references/REFERENCE_ANALYSIS.md). The repository avoids bundling AGPL Ultralytics code or weights; its current inference model is independently authored and CPU-friendly.
+
+## Quality gates
+
+```bash
+sh scripts/test_all
+.venv/bin/ruff check curbsense scripts tests
+.venv/bin/pytest -q
+gitleaks git --redact --report-format json --report-path /tmp/curbsense-gitleaks.json
+semgrep scan --config .semgrep.yml --error curbsense scripts tests
+trivy fs --scanners vuln,secret,misconfig --exit-code 1 .
+```
+
+The full benchmark is intentionally opt-in because data is downloaded locally and is not needed in every CI run. The checked-in tests use small generated image fixtures and preserve the original 26 harness tests alongside the V2 tests.
+
+## Privacy and safety boundary
+
+The repository does not perform facial recognition, license-plate recognition, personal tracking, ticketing, enforcement, or legal parking-availability claims. Image-space coordinates are not geographic coordinates. Cost weights in reports are hypothetical decision-analysis assumptions, not measured savings.
 
 ## Project documents
 
-[PRD](PRD.md) · [Architecture](ARCHITECTURE.md) · [AI rules](AI_RULES.md) · [Execution plan](PLAN.md) · [Adaptation and attribution](ADAPTATION.md) · [License](LICENSE)
+- [Reference, dataset, and license analysis](references/REFERENCE_ANALYSIS.md)
+- [Architecture](ARCHITECTURE.md)
+- [Interview preparation](docs/INTERVIEW_PREP.md)
+- [Resume evidence](reports/resume-evidence.md)
+- [CurbSense V2 status](.projectforge/STATUS.md)
+- [Original audited handoff](HANDOFF.md)
+- [Original task manifest](tasks/manifest.json)
+- [Attribution](ATTRIBUTION.md)
+- [License](LICENSE)
 
 ## Attribution
 
-CurbSense adapts selected reproducibility and harness patterns from the MIT-licensed [`BRYANN2K/llm-engineering-benchmark`](https://github.com/BRYANN2K/llm-engineering-benchmark). See [ADAPTATION.md](ADAPTATION.md) and [ATTRIBUTION.md](ATTRIBUTION.md) for the boundary between the adapted patterns and original CurbSense work.
+CurbSense retains selected reproducibility and harness patterns from the MIT-licensed [`BRYANN2K/llm-engineering-benchmark`](https://github.com/BRYANN2K/llm-engineering-benchmark) by Bryan N.; see [ADAPTATION.md](ADAPTATION.md) and [ATTRIBUTION.md](ATTRIBUTION.md). V2 dataset, geometry, inference, evaluation, API, and UI code is independently authored.
 
-AI tools assisted with implementation and drafting. Human review of every task, policy, reference, grading rule, transcript, and result remains required.
+AI tools assisted with implementation and drafting. Human review of tasks, policies, references, data terms, grading rules, reports, and release evidence remains required.

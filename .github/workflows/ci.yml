@@ -1,13 +1,39 @@
 name: CurbSense validation
+
 on: [push, pull_request]
+
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: {python-version: '3.11'}
+        with:
+          python-version: '3.11'
+      - run: python -m pip install --upgrade pip
+      - run: python -m pip install -r requirements.txt
       - run: python scripts/validate_tasks.py
       - run: python scripts/run_eval.py --runner mock --trials 3 --output /tmp/mock.json
       - run: python scripts/report.py /tmp/mock.json --markdown /tmp/mock.md
-      - run: python -m unittest discover -s tests -v
+      - run: ruff check curbsense scripts tests
+      - run: pytest -q
+      - run: python -m pip install semgrep
+      - run: semgrep scan --config .semgrep.yml --error curbsense scripts tests
+
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: vuln,secret,misconfig
+          severity: CRITICAL,HIGH
+          exit-code: '1'

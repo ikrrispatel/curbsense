@@ -6,7 +6,7 @@ import re
 import zipfile
 from pathlib import Path
 
-EXCLUDE = {".git", ".venv", "__pycache__", "submission.zip"}
+EXCLUDE = {".git", ".venv", ".serena", "graphify-out", "data", "__pycache__", "submission.zip"}
 SECRET_PATTERNS = (re.compile(r"BEGIN [A-Z ]+ PRIVATE KEY"), re.compile(r"\bsk-[A-Za-z0-9]{16,}\b"))
 VIDEO_SUFFIXES = {".mp4", ".mov", ".webm", ".mkv"}
 
@@ -18,6 +18,8 @@ def main() -> int:
     root = Path(__file__).resolve().parents[1]
     files = []
     for path in root.rglob("*"):
+        if path.is_symlink() and any(part in EXCLUDE for part in path.parts):
+            continue
         if path.is_symlink():
             raise SystemExit(f"symlinks are not allowed in the code package: {path}")
         if not path.is_file() or any(part in EXCLUDE for part in path.parts) or path.suffix == ".pyc" or path.suffix == ".zip":

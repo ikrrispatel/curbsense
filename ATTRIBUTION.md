@@ -8,4 +8,6 @@ Removed or replaced: coding-agent tasks, starter repositories, Git patch evaluat
 
 New CurbSense work: eight synthetic curb/parking evidence packets, deterministic SVG camera assets, evidence-reference and temporal validation, permit/payment/zone/grace rules, unsafe-action and abstention categories, calibration metrics, mock and HTTP-compatible adapters, transcripts, and submission documentation.
 
+V2 CurbSense work is independently authored: dataset manifest ingestion, CNRPark adapter, image validation, grouped camera splits, CPU feature inference, spatial geometry, calibration/risk evaluation, temporal smoothing, image-space GeoJSON, and the local evidence API/UI. The CNRPark archive is not redistributed; users must retrieve it from the official project page under its published terms. See `references/REFERENCE_ANALYSIS.md`.
+
 AI tools assisted with implementation and drafting. Human review is required for every task, reference answer, rubric rule, transcript, and result before submission.

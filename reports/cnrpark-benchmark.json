@@ -1,0 +1,24 @@
+{
+  "configuration": {
+    "batch_size": 1,
+    "feature_image_size": [
+      64,
+      64
+    ],
+    "sample_selection": "first held-out camera fold in manifest order"
+  },
+  "hardware": {
+    "machine": "arm64",
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "python": "3.13.18"
+  },
+  "model": "gaussian-features-v1",
+  "preprocessing_and_inference_ms": {
+    "images_per_second": 400.8440170934727,
+    "p50": 2.5054579600691795,
+    "p95": 2.573541016317904,
+    "p99": 2.602500026114285,
+    "wall_clock_total": 623.6840001074597
+  },
+  "samples": 250
+}

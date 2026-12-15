@@ -1,0 +1,21 @@
+rules:
+  - id: curbsense-no-dynamic-eval
+    languages: [python]
+    message: Dynamic eval/exec is not allowed on untrusted image or model data.
+    severity: ERROR
+    patterns:
+      - pattern-either:
+          - pattern: eval(...)
+          - pattern: exec(...)
+  - id: curbsense-no-unsafe-pickle
+    languages: [python]
+    message: Unsafe pickle deserialization is not allowed for datasets or model artifacts.
+    severity: ERROR
+    pattern-either:
+      - pattern: pickle.load(...)
+      - pattern: pickle.loads(...)
+  - id: curbsense-no-shell-subprocess
+    languages: [python]
+    message: Shell subprocess execution requires an explicit security review.
+    severity: ERROR
+    pattern: subprocess.$METHOD(..., shell=True, ...)

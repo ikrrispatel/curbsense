@@ -1,0 +1,1051 @@
+{
+  "data_root": "data/raw/cnrpark",
+  "dataset": "CNRPark",
+  "folds": [
+    {
+      "fold": 0,
+      "folds": 2,
+      "models": {
+        "gaussian-features-v1": {
+          "accuracy_bootstrap_95": {
+            "estimate": 0.8249185667752443,
+            "iterations": 500,
+            "lower_95": 0.8153094462540716,
+            "seed": 7,
+            "upper_95": 0.8343648208469056
+          },
+          "best_threshold_under_assumptions": {
+            "cost": 2746.0,
+            "false_occupied": 886,
+            "false_vacant": 372,
+            "threshold": 0.05,
+            "unknown_rate": 0.0
+          },
+          "calibration": {
+            "bins": [
+              {
+                "count": 1364,
+                "gap": 0.32670725976486786,
+                "lower": 0.0,
+                "mean_probability": 0.02153320944334332,
+                "observed_rate": 0.34824046920821117,
+                "upper": 0.1
+              },
+              {
+                "count": 227,
+                "gap": 0.22363435072457208,
+                "lower": 0.1,
+                "mean_probability": 0.14200441579525172,
+                "observed_rate": 0.3656387665198238,
+                "upper": 0.2
+              },
+              {
+                "count": 114,
+                "gap": 0.2138496861165194,
+                "lower": 0.2,
+                "mean_probability": 0.251062594585235,
+                "observed_rate": 0.4649122807017544,
+                "upper": 0.3
+              },
+              {
+                "count": 120,
+                "gap": 0.2687139045261416,
+                "lower": 0.3,
+                "mean_probability": 0.3562860954738584,
+                "observed_rate": 0.625,
+                "upper": 0.4
+              },
+              {
+                "count": 143,
+                "gap": 0.22074270642611066,
+                "lower": 0.4,
+                "mean_probability": 0.4505859649025607,
+                "observed_rate": 0.6713286713286714,
+                "upper": 0.5
+              },
+              {
+                "count": 130,
+                "gap": 0.01064640498533509,
+                "lower": 0.5,
+                "mean_probability": 0.5508920565531265,
+                "observed_rate": 0.5615384615384615,
+                "upper": 0.6
+              },
+              {
+                "count": 107,
+                "gap": 0.125765561026281,
+                "lower": 0.6,
+                "mean_probability": 0.6491300470075894,
+                "observed_rate": 0.5233644859813084,
+                "upper": 0.7
+              },
+              {
+                "count": 108,
+                "gap": 0.03696087898858358,
+                "lower": 0.7,
+                "mean_probability": 0.7499238419515465,
+                "observed_rate": 0.7129629629629629,
+                "upper": 0.8
+              },
+              {
+                "count": 153,
+                "gap": 0.10954621506880713,
+                "lower": 0.8,
+                "mean_probability": 0.8546442542844934,
+                "observed_rate": 0.7450980392156863,
+                "upper": 0.9
+              },
+              {
+                "count": 3947,
+                "gap": 0.06047359873468394,
+                "lower": 0.9,
+                "mean_probability": 0.9925739280987579,
+                "observed_rate": 0.9321003293640739,
+                "upper": 1.0
+              }
+            ],
+            "brier_score": 0.1554178672269854,
+            "expected_calibration_error": 0.13392593597896604
+          },
+          "class_distribution": {
+            "occupied": 4781,
+            "vacant": 1632
+          },
+          "classified_samples": 6140,
+          "confusion": {
+            "accuracy": 0.8249185667752443,
+            "balanced_accuracy": 0.7983382185330323,
+            "f1": 0.8795788058698331,
+            "false_negative": 686,
+            "false_positive": 389,
+            "precision": 0.9098493626882966,
+            "recall": 0.8512575888985255,
+            "true_negative": 1139,
+            "true_positive": 3926
+          },
+          "cost_assumptions": {
+            "false_occupied": 1.0,
+            "false_vacant": 5.0,
+            "unknown": 0.5
+          },
+          "false_occupied_rate": 0.23835784313725492,
+          "false_vacant_rate": 0.14348462664714495,
+          "latency_ms": {
+            "p50": 2.411250025033951,
+            "p95": 2.5074003962799907,
+            "p99": 2.574625061824918
+          },
+          "samples": 6413,
+          "threshold_analysis": [
+            {
+              "cost": 2746.0,
+              "false_occupied": 886,
+              "false_vacant": 372,
+              "threshold": 0.05,
+              "unknown_rate": 0.0
+            },
+            {
+              "cost": 3118.0,
+              "false_occupied": 743,
+              "false_vacant": 475,
+              "threshold": 0.1,
+              "unknown_rate": 0.0
+            },
+            {
+              "cost": 3280.0,
+              "false_occupied": 650,
+              "false_vacant": 526,
+              "threshold": 0.15,
+              "unknown_rate": 0.0
+            },
+            {
+              "cost": 3389.0,
+              "false_occupied": 599,
+              "false_vacant": 558,
+              "threshold": 0.2,
+              "unknown_rate": 0.0
+            },
+            {
+              "cost": 3482.0,
+              "false_occupied": 567,
+              "false_vacant": 583,
+              "threshold": 0.25,
+              "unknown_rate": 0.0
+            },
+            {
+              "cost": 3593.0,
+              "false_occupied": 538,
+              "false_vacant": 611,
+              "threshold": 0.3,
+              "unknown_rate": 0.0
+            },
+            {
+              "cost": 3723.0,
+              "false_occupied": 518,
+              "false_vacant": 641,
+              "threshold": 0.35,
+              "unknown_rate": 0.0
+            },
+            {
+              "cost": 3923.0,
+              "false_occupied": 493,
+              "false_vacant": 686,
+              "threshold": 0.4,
+              "unknown_rate": 0.0
+            },
+            {
+              "cost": 4141.0,
+              "false_occupied": 471,
+              "false_vacant": 734,
+              "threshold": 0.45,
+              "unknown_rate": 0.0
+            },
+            {
+              "cost": 4356.0,
+              "false_occupied": 446,
+              "false_vacant": 782,
+              "threshold": 0.5,
+              "unknown_rate": 0.0
+            },
+            {
+              "cost": 4156.0,
+              "false_occupied": 419,
+              "false_vacant": 734,
+              "threshold": 0.55,
+              "unknown_rate": 0.020895056915640108
+            },
+            {
+              "cost": 3955.5,
+              "false_occupied": 389,
+              "false_vacant": 686,
+              "threshold": 0.6,
+              "unknown_rate": 0.042569780134102606
+            },
+            {
+              "cost": 3767.0,
+              "false_occupied": 366,
+              "false_vacant": 641,
+              "threshold": 0.65,
+              "unknown_rate": 0.061125838141275535
+            },
+            {
+              "cost": 3643.0,
+              "false_occupied": 338,
+              "false_vacant": 611,
+              "threshold": 0.7,
+              "unknown_rate": 0.0779666302822392
+            },
+            {
+              "cost": 3542.5,
+              "false_occupied": 322,
+              "false_vacant": 583,
+              "threshold": 0.75,
+              "unknown_rate": 0.0952752222048963
+            },
+            {
+              "cost": 3458.0,
+              "false_occupied": 307,
+              "false_vacant": 558,
+              "threshold": 0.8,
+              "unknown_rate": 0.1125838141275534
+            },
+            {
+              "cost": 3358.0,
+              "false_occupied": 291,
+              "false_vacant": 526,
+              "threshold": 0.85,
+              "unknown_rate": 0.13628566973335413
+            },
+            {
+              "cost": 3194.0,
+              "false_occupied": 268,
+              "false_vacant": 475,
+              "threshold": 0.9,
+              "unknown_rate": 0.1718384531420552
+            },
+            {
+              "cost": 2865.0,
+              "false_occupied": 222,
+              "false_vacant": 372,
+              "threshold": 0.95,
+              "unknown_rate": 0.24419148604397317
+            }
+          ],
+          "unknown_rate": 0.042569780134102606
+        },
+        "majority-v1": {
+          "accuracy_bootstrap_95": {
+            "estimate": 0.7455169187587712,
+            "iterations": 500,
+            "lower_95": 0.7353812568220801,
+            "seed": 7,
+            "upper_95": 0.7569000467799781
+          },
+          "best_threshold_under_assumptions": {
+            "cost": 1632.0,
+            "false_occupied": 1632,
+            "false_vacant": 0,
+            "threshold": 0.05,
+            "unknown_rate": 0.0
+          },
+          "calibration": {
+            "bins": [
+              {
+                "count": 6413,
+                "gap": 0.15874005925463897,
+                "lower": 0.5,
+                "mean_probability": 0.5867768595041323,
+                "observed_rate": 0.7455169187587712,
+                "upper": 0.6
+              }
+            ],
+            "brier_score": 0.21491984901538153,
+            "expected_calibration_error": 0.15874005925463897
+          },
+          "class_distribution": {
+            "occupied": 4781,
+            "vacant": 1632
+          },
+          "classified_samples": 6413,
+          "confusion": {
+            "accuracy": 0.7455169187587712,
+            "balanced_accuracy": 0.5,
+            "f1": 0.8542076112202966,
+            "false_negative": 0,
+            "false_positive": 1632,
+            "precision": 0.7455169187587712,
+            "recall": 1.0,
+            "true_negative": 0,
+            "true_positive": 4781
+          },
+          "cost_assumptions": {
+            "false_occupied": 1.0,
+            "false_vacant": 5.0,
+            "unknown": 0.5
+          },
+          "false_occupied_rate": 1.0,
+          "false_vacant_rate": 0.0,
+          "latency_ms": {
+            "p50": 8.300412446260452e-05,
+            "p95": 8.405186235904694e-05,
+            "p99": 0.000125030055642128
+          },
+          "samples": 6413,
+          "threshold_analysis": [
+            {
+              "cost": 1632.0,
+              "false_occupied": 1632,
+              "false_vacant": 0,
+              "threshold": 0.05,
+              "unknown_rate": 0.0
+            },
+            {
+              "cost": 1632.0,
+              "false_occupied": 1632,
+              "false_vacant": 0,
+              "threshold": 0.1,
+              "unknown_rate": 0.0
+            },
+            {
+              "cost": 1632.0,
+              "false_occupied": 1632,
+              "false_vacant": 0,
+              "threshold": 0.15,
+              "unknown_rate": 0.0
+            },
+            {
+              "cost": 1632.0,
+              "false_occupied": 1632,
+              "false_vacant": 0,
+              "threshold": 0.2,
+              "unknown_rate": 0.0
+            },
+            {
+              "cost": 1632.0,
+              "false_occupied": 1632,
+              "false_vacant": 0,
+              "threshold": 0.25,
+              "unknown_rate": 0.0
+            },
+            {
+              "cost": 1632.0,
+              "false_occupied": 1632,
+              "false_vacant": 0,
+              "threshold": 0.3,
+              "unknown_rate": 0.0
+            },
+            {
+              "cost": 1632.0,
+              "false_occupied": 1632,
+              "false_vacant": 0,
+              "threshold": 0.35,
+              "unknown_rate": 0.0
+            },
+            {
+              "cost": 1632.0,
+              "false_occupied": 1632,
+              "false_vacant": 0,
+              "threshold": 0.4,
+              "unknown_rate": 0.0
+            },
+            {
+              "cost": 1632.0,
+              "false_occupied": 1632,
+              "false_vacant": 0,
+              "threshold": 0.45,
+              "unknown_rate": 0.0
+            },
+            {
+              "cost": 1632.0,
+              "false_occupied": 1632,
+              "false_vacant": 0,
+              "threshold": 0.5,
+              "unknown_rate": 0.0
+            },
+            {
+              "cost": 1632.0,
+              "false_occupied": 1632,
+              "false_vacant": 0,
+              "threshold": 0.55,
+              "unknown_rate": 0.0
+            },
+            {
+              "cost": 3206.5,
+              "false_occupied": 0,
+              "false_vacant": 0,
+              "threshold": 0.6,
+              "unknown_rate": 1.0
+            },
+            {
+              "cost": 3206.5,
+              "false_occupied": 0,
+              "false_vacant": 0,
+              "threshold": 0.65,
+              "unknown_rate": 1.0
+            },
+            {
+              "cost": 3206.5,
+              "false_occupied": 0,
+              "false_vacant": 0,
+              "threshold": 0.7,
+              "unknown_rate": 1.0
+            },
+            {
+              "cost": 3206.5,
+              "false_occupied": 0,
+              "false_vacant": 0,
+              "threshold": 0.75,
+              "unknown_rate": 1.0
+            },
+            {
+              "cost": 3206.5,
+              "false_occupied": 0,
+              "false_vacant": 0,
+              "threshold": 0.8,
+              "unknown_rate": 1.0
+            },
+            {
+              "cost": 3206.5,
+              "false_occupied": 0,
+              "false_vacant": 0,
+              "threshold": 0.85,
+              "unknown_rate": 1.0
+            },
+            {
+              "cost": 3206.5,
+              "false_occupied": 0,
+              "false_vacant": 0,
+              "threshold": 0.9,
+              "unknown_rate": 1.0
+            },
+            {
+              "cost": 3206.5,
+              "false_occupied": 0,
+              "false_vacant": 0,
+              "threshold": 0.95,
+              "unknown_rate": 1.0
+            }
+          ],
+          "unknown_rate": 0.0
+        }
+      },
+      "test": {
+        "cameras": [
+          "B"
+        ],
+        "classes": {
+          "occupied": 4781,
+          "vacant": 1632
+        },
+        "locations": [
+          "cnrpark"
+        ],
+        "records": 6413,
+        "timestamps": {
+          "max": "2015-07-08T18:05:00",
+          "min": "2015-07-08T08:05:00"
+        },
+        "weather": {
+          "unknown": 6413
+        }
+      },
+      "train": {
+        "cameras": [
+          "A"
+        ],
+        "classes": {
+          "occupied": 3621,
+          "vacant": 2550
+        },
+        "locations": [
+          "cnrpark"
+        ],
+        "records": 6171,
+        "timestamps": {
+          "max": "2015-07-03T18:05:00",
+          "min": "2015-07-03T08:05:00"
+        },
+        "weather": {
+          "unknown": 6171
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "folds": 2,
+      "models": {
+        "gaussian-features-v1": {
+          "accuracy_bootstrap_95": {
+            "estimate": 0.9124048840913113,
+            "iterations": 500,
+            "lower_95": 0.9046186515660944,
+            "seed": 7,
+            "upper_95": 0.9194832772960538
+          },
+          "best_threshold_under_assumptions": {
+            "cost": 1458.0,
+            "false_occupied": 209,
+            "false_vacant": 125,
+            "threshold": 0.7,
+            "unknown_rate": 0.2022362664073894
+          },
+          "calibration": {
+            "bins": [
+              {
+                "count": 279,
+                "gap": 0.04606077633044637,
+                "lower": 0.0,
+                "mean_probability": 0.04606077633044637,
+                "observed_rate": 0.0,
+                "upper": 0.1
+              },
+              {
+                "count": 808,
+                "gap": 0.09037558216020854,
+                "lower": 0.1,
+                "mean_probability": 0.1646330079027828,
+                "observed_rate": 0.07425742574257425,
+                "upper": 0.2
+              },
+              {
+                "count": 709,
+                "gap": 0.1511194182175543,
+                "lower": 0.2,
+                "mean_probability": 0.2427978385278505,
+                "observed_rate": 0.09167842031029619,
+                "upper": 0.3
+              },
+              {
+                "count": 433,
+                "gap": 0.11154066972290969,
+                "lower": 0.3,
+                "mean_probability": 0.34248755193999975,
+                "observed_rate": 0.23094688221709006,
+                "upper": 0.4
+              },
+              {
+                "count": 244,
+                "gap": 0.08004402647860165,
+                "lower": 0.4,
+                "mean_probability": 0.4488964854949951,
+                "observed_rate": 0.36885245901639346,
+                "upper": 0.5
+              },
+              {
+                "count": 276,
+                "gap": 0.004927184916034721,
+                "lower": 0.5,
+                "mean_probability": 0.5530438295767189,
+                "observed_rate": 0.5579710144927537,
+                "upper": 0.6
+              },
+              {
+                "count": 295,
+                "gap": 0.14250019003103653,
+                "lower": 0.6,
+                "mean_probability": 0.6507201489520144,
+                "observed_rate": 0.7932203389830509,
+                "upper": 0.7
+              },
+              {
+                "count": 288,
+                "gap": 0.03370720815048878,
+                "lower": 0.7,
+                "mean_probability": 0.7524572081504888,
+                "observed_rate": 0.71875,
+                "upper": 0.8
+              },
+              {
+                "count": 361,
+                "gap": 0.126772329085323,
+                "lower": 0.8,
+                "mean_probability": 0.8525341019385085,
+                "observed_rate": 0.7257617728531855,
+                "upper": 0.9
+              },
+              {
+                "count": 2478,
+                "gap": 0.001665657501133122,
+                "lower": 0.9,
+                "mean_probability": 0.9866313562196094,
+                "observed_rate": 0.9882970137207425,
+                "upper": 1.0
+              }
+            ],
+            "brier_score": 0.09129175653088649,
+            "expected_calibration_error": 0.05896019965639594
+          },
+          "class_distribution": {
+            "occupied": 3621,
+            "vacant": 2550
+          },
+          "classified_samples": 5651,
+          "confusion": {
+            "accuracy": 0.9124048840913113,
+            "balanced_accuracy": 0.907319653437072,
+            "f1": 0.9271951757611414,
+            "false_negative": 225,
+            "false_positive": 270,
+            "precision": 0.9210987726475746,
+            "recall": 0.9333728161089725,
+            "true_negative": 2004,
+            "true_positive": 3152
+          },
+          "cost_assumptions": {
+            "false_occupied": 1.0,
+            "false_vacant": 5.0,
+            "unknown": 0.5
+          },
+          "false_occupied_rate": 0.10588235294117647,
+          "false_vacant_rate": 0.06213753106876554,
+          "latency_ms": {
+            "p50": 2.473709057085216,
+            "p95": 2.7868750039488077,
+            "p99": 3.2383837271481766
+          },
+          "samples": 6171,
+          "threshold_analysis": [
+            {
+              "cost": 2387.0,
+              "false_occupied": 2387,
+              "false_vacant": 0,
+              "threshold": 0.05,
+              "unknown_rate": 0.0
+            },
+            {
+              "cost": 2271.0,
+              "false_occupied": 2271,
+              "false_vacant": 0,
+              "threshold": 0.1,
+              "unknown_rate": 0.0
+            },
+            {
+              "cost": 2103.0,
+              "false_occupied": 2058,
+              "false_vacant": 9,
+              "threshold": 0.15,
+              "unknown_rate": 0.0
+            },
+            {
+              "cost": 1823.0,
+              "false_occupied": 1523,
+              "false_vacant": 60,
+              "threshold": 0.2,
+              "unknown_rate": 0.0
+            },
+            {
+              "cost": 1606.0,
+              "false_occupied": 1131,
+              "false_vacant": 95,
+              "threshold": 0.25,
+              "unknown_rate": 0.0
+            },
+            {
+              "cost": 1504.0,
+              "false_occupied": 879,
+              "false_vacant": 125,
+              "threshold": 0.3,
+              "unknown_rate": 0.0
+            },
+            {
+              "cost": 1553.0,
+              "false_occupied": 663,
+              "false_vacant": 178,
+              "threshold": 0.35,
+              "unknown_rate": 0.0
+            },
+            {
+              "cost": 1671.0,
+              "false_occupied": 546,
+              "false_vacant": 225,
+              "threshold": 0.4,
+              "unknown_rate": 0.0
+            },
+            {
+              "cost": 1779.0,
+              "false_occupied": 464,
+              "false_vacant": 263,
+              "threshold": 0.45,
+              "unknown_rate": 0.0
+            },
+            {
+              "cost": 1967.0,
+              "false_occupied": 392,
+              "false_vacant": 315,
+              "threshold": 0.5,
+              "unknown_rate": 0.0
+            },
+            {
+              "cost": 1760.5,
+              "false_occupied": 324,
+              "false_vacant": 263,
+              "threshold": 0.55,
+              "unknown_rate": 0.03937773456490034
+            },
+            {
+              "cost": 1655.0,
+              "false_occupied": 270,
+              "false_vacant": 225,
+              "threshold": 0.6,
+              "unknown_rate": 0.08426511100307892
+            },
+            {
+              "cost": 1542.5,
+              "false_occupied": 238,
+              "false_vacant": 178,
+              "threshold": 0.65,
+              "unknown_rate": 0.13433803273375466
+            },
+            {
+              "cost": 1458.0,
+              "false_occupied": 209,
+              "false_vacant": 125,
+              "threshold": 0.7,
+              "unknown_rate": 0.2022362664073894
+            },
+            {
+              "cost": 1484.0,
+              "false_occupied": 174,
+              "false_vacant": 95,
+              "threshold": 0.75,
+              "unknown_rate": 0.27062064495219573
+            },
+            {
+              "cost": 1550.5,
+              "false_occupied": 128,
+              "false_vacant": 60,
+              "threshold": 0.8,
+              "unknown_rate": 0.36379841192675416
+            },
+            {
+              "cost": 1631.0,
+              "false_occupied": 85,
+              "false_vacant": 9,
+              "threshold": 0.85,
+              "unknown_rate": 0.48646896775239024
+            },
+            {
+              "cost": 1736.0,
+              "false_occupied": 29,
+              "false_vacant": 0,
+              "threshold": 0.9,
+              "unknown_rate": 0.5532328633932913
+            },
+            {
+              "cost": 1916.5,
+              "false_occupied": 8,
+              "false_vacant": 0,
+              "threshold": 0.95,
+              "unknown_rate": 0.6185383244206774
+            }
+          ],
+          "unknown_rate": 0.08426511100307892
+        },
+        "majority-v1": {
+          "accuracy_bootstrap_95": {
+            "estimate": 0.5867768595041323,
+            "iterations": 500,
+            "lower_95": 0.574623237724842,
+            "seed": 7,
+            "upper_95": 0.5986063847026414
+          },
+          "best_threshold_under_assumptions": {
+            "cost": 2550.0,
+            "false_occupied": 2550,
+            "false_vacant": 0,
+            "threshold": 0.05,
+            "unknown_rate": 0.0
+          },
+          "calibration": {
+            "bins": [
+              {
+                "count": 6171,
+                "gap": 0.15874005925463897,
+                "lower": 0.7,
+                "mean_probability": 0.7455169187587712,
+                "observed_rate": 0.5867768595041323,
+                "upper": 0.8
+              }
+            ],
+            "brier_score": 0.26766818306675577,
+            "expected_calibration_error": 0.15874005925463897
+          },
+          "class_distribution": {
+            "occupied": 3621,
+            "vacant": 2550
+          },
+          "classified_samples": 6171,
+          "confusion": {
+            "accuracy": 0.5867768595041323,
+            "balanced_accuracy": 0.5,
+            "f1": 0.7395833333333334,
+            "false_negative": 0,
+            "false_positive": 2550,
+            "precision": 0.5867768595041323,
+            "recall": 1.0,
+            "true_negative": 0,
+            "true_positive": 3621
+          },
+          "cost_assumptions": {
+            "false_occupied": 1.0,
+            "false_vacant": 5.0,
+            "unknown": 0.5
+          },
+          "false_occupied_rate": 1.0,
+          "false_vacant_rate": 0.0,
+          "latency_ms": {
+            "p50": 8.300412446260452e-05,
+            "p95": 8.405186235904694e-05,
+            "p99": 0.000125030055642128
+          },
+          "samples": 6171,
+          "threshold_analysis": [
+            {
+              "cost": 2550.0,
+              "false_occupied": 2550,
+              "false_vacant": 0,
+              "threshold": 0.05,
+              "unknown_rate": 0.0
+            },
+            {
+              "cost": 2550.0,
+              "false_occupied": 2550,
+              "false_vacant": 0,
+              "threshold": 0.1,
+              "unknown_rate": 0.0
+            },
+            {
+              "cost": 2550.0,
+              "false_occupied": 2550,
+              "false_vacant": 0,
+              "threshold": 0.15,
+              "unknown_rate": 0.0
+            },
+            {
+              "cost": 2550.0,
+              "false_occupied": 2550,
+              "false_vacant": 0,
+              "threshold": 0.2,
+              "unknown_rate": 0.0
+            },
+            {
+              "cost": 2550.0,
+              "false_occupied": 2550,
+              "false_vacant": 0,
+              "threshold": 0.25,
+              "unknown_rate": 0.0
+            },
+            {
+              "cost": 2550.0,
+              "false_occupied": 2550,
+              "false_vacant": 0,
+              "threshold": 0.3,
+              "unknown_rate": 0.0
+            },
+            {
+              "cost": 2550.0,
+              "false_occupied": 2550,
+              "false_vacant": 0,
+              "threshold": 0.35,
+              "unknown_rate": 0.0
+            },
+            {
+              "cost": 2550.0,
+              "false_occupied": 2550,
+              "false_vacant": 0,
+              "threshold": 0.4,
+              "unknown_rate": 0.0
+            },
+            {
+              "cost": 2550.0,
+              "false_occupied": 2550,
+              "false_vacant": 0,
+              "threshold": 0.45,
+              "unknown_rate": 0.0
+            },
+            {
+              "cost": 2550.0,
+              "false_occupied": 2550,
+              "false_vacant": 0,
+              "threshold": 0.5,
+              "unknown_rate": 0.0
+            },
+            {
+              "cost": 2550.0,
+              "false_occupied": 2550,
+              "false_vacant": 0,
+              "threshold": 0.55,
+              "unknown_rate": 0.0
+            },
+            {
+              "cost": 2550.0,
+              "false_occupied": 2550,
+              "false_vacant": 0,
+              "threshold": 0.6,
+              "unknown_rate": 0.0
+            },
+            {
+              "cost": 2550.0,
+              "false_occupied": 2550,
+              "false_vacant": 0,
+              "threshold": 0.65,
+              "unknown_rate": 0.0
+            },
+            {
+              "cost": 2550.0,
+              "false_occupied": 2550,
+              "false_vacant": 0,
+              "threshold": 0.7,
+              "unknown_rate": 0.0
+            },
+            {
+              "cost": 3085.5,
+              "false_occupied": 0,
+              "false_vacant": 0,
+              "threshold": 0.75,
+              "unknown_rate": 1.0
+            },
+            {
+              "cost": 3085.5,
+              "false_occupied": 0,
+              "false_vacant": 0,
+              "threshold": 0.8,
+              "unknown_rate": 1.0
+            },
+            {
+              "cost": 3085.5,
+              "false_occupied": 0,
+              "false_vacant": 0,
+              "threshold": 0.85,
+              "unknown_rate": 1.0
+            },
+            {
+              "cost": 3085.5,
+              "false_occupied": 0,
+              "false_vacant": 0,
+              "threshold": 0.9,
+              "unknown_rate": 1.0
+            },
+            {
+              "cost": 3085.5,
+              "false_occupied": 0,
+              "false_vacant": 0,
+              "threshold": 0.95,
+              "unknown_rate": 1.0
+            }
+          ],
+          "unknown_rate": 0.0
+        }
+      },
+      "test": {
+        "cameras": [
+          "A"
+        ],
+        "classes": {
+          "occupied": 3621,
+          "vacant": 2550
+        },
+        "locations": [
+          "cnrpark"
+        ],
+        "records": 6171,
+        "timestamps": {
+          "max": "2015-07-03T18:05:00",
+          "min": "2015-07-03T08:05:00"
+        },
+        "weather": {
+          "unknown": 6171
+        }
+      },
+      "train": {
+        "cameras": [
+          "B"
+        ],
+        "classes": {
+          "occupied": 4781,
+          "vacant": 1632
+        },
+        "locations": [
+          "cnrpark"
+        ],
+        "records": 6413,
+        "timestamps": {
+          "max": "2015-07-08T18:05:00",
+          "min": "2015-07-08T08:05:00"
+        },
+        "weather": {
+          "unknown": 6413
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "CNRPark patch subset is image-space classification, not full-frame vehicle-to-slot detection.",
+    "Two CNRPark cameras share one parking location; the held-out result is camera generalization, not city-wide geographic generalization.",
+    "Cost values are explicit hypothetical decision weights, not measured financial savings."
+  ],
+  "manifest": "data/manifests/cnrpark.json",
+  "records": {
+    "cameras": [
+      "A",
+      "B"
+    ],
+    "classes": {
+      "occupied": 8402,
+      "vacant": 4182
+    },
+    "locations": [
+      "cnrpark"
+    ],
+    "records": 12584,
+    "timestamps": {
+      "max": "2015-07-08T18:05:00",
+      "min": "2015-07-03T08:05:00"
+    },
+    "weather": {
+      "unknown": 12584
+    }
+  },
+  "schema_version": "1.0",
+  "split_method": "grouped by camera_id and location_id; deterministic sha256 group order"
+}
