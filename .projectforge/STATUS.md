@@ -23,7 +23,7 @@ Reference research, data pipeline, CV core, evaluation, API/UI, documentation, r
 - Final portfolio gate: pass; milestone ledger, git diff, Ruff, pytest, Gitleaks, Trivy, Semgrep, and quality manifest all passed.
 - Public releases: `v2.0.0` implementation release targeting `0049c18` and `v2.0.1` security patch targeting `babe942`; final Actions run `49668595601` passed test and security jobs.
 - Repository metadata applied; profile README synchronized at `ikrrispatel/ikrrispatel` commit `f1a6645`.
-- Milestone commit trace: M0 `50a3a57`; M1 `547148c`; M2/M3/M4 `eff1792`; M5 `125dd70`; M6 `babe942`; M7 `3bd986c`; M8 `2b833f6`.
+- Milestone commit trace: M0 `50a3a57`; M1 `547148c`; M2/M3/M4 `eff1792`; M5 `125dd70`; M6 `babe942`; M7 `3bd986c`; M8 `ac4e79d`.
 - Independent review: no unresolved critical/high code findings; accepted limitations are source-timezone ambiguity, patch-level rather than full-frame scope, and one-location/two-camera generalization.
 
 ## Remaining notes

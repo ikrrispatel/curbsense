@@ -43,8 +43,9 @@ in both `requirements.txt` and `uv.lock`.
 
 ## Exact local commits
 
-The implementation release tag points to `0049c18`; final local release-status
-evidence is recorded in documentation checkpoint `2b833f6`:
+The implementation release tag points to `0049c18`, the security patch tag
+points to `babe942`, and final local release-status evidence is recorded in
+documentation checkpoint `ac4e79d`:
 
 ```text
 babe942 fix(security): upgrade pytest to fixed release

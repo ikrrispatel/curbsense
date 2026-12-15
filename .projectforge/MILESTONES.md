@@ -10,7 +10,7 @@
 | M5 | Image-space geospatial export, API, and evidence UI | yes | committed | GeoJSON tests; loopback API integration test | 125dd70 | API/UI and evidence artifacts are one runnable surface. |
 | M6 | Performance, security, CI, documentation | yes | committed | `reports/cnrpark-benchmark.json`; Gitleaks; Trivy; Ruff; pytest; Semgrep; portfolio gate; public Actions run `49668595601` | babe942 | Final security, packaging, quality-gate, CI, and dependency-remediation checkpoint. |
 | M7 | Independent review and remediation | yes | committed | `reports/independent-review.md`; final regression and scan rerun | 3bd986c | Review evidence is a distinct release gate with its own hardening commit. |
-| M8 | Publication preparation and profile sync | yes | committed | `reports/release-readiness.md`; root `reports/profile-sync/2026-12-15-curbsense-v2.md`; public release, Actions, metadata, and profile verification | 2b833f6 | Public release and profile evidence are complete; the exact release tag and final successful Actions run are recorded. |
+| M8 | Publication preparation and profile sync | yes | committed | `reports/release-readiness.md`; root `reports/profile-sync/2026-12-15-curbsense-v2.md`; public release, Actions, metadata, and profile verification | ac4e79d | Public release and profile evidence are complete; the implementation and security patch releases are recorded. |
 
 ## Non-applicable rows
 
