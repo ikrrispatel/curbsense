@@ -37,9 +37,11 @@ reference was corrected from the invalid unprefixed `0.28.0` to the published
 
 ## Exact local commits
 
-The implementation and release-preparation range ends at `0049c18`:
+The implementation release tag points to `0049c18`; final local release-status
+evidence is recorded in `128e5aa`:
 
 ```text
+128e5aa docs(release): record public v2.0.0 publication
 0049c18 fix(ci): pin existing trivy action release
 3c473b3 chore(hygiene): ignore build metadata
 864ee64 docs(status): record passing portfolio gate
