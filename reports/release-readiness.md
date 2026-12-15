@@ -24,11 +24,15 @@ location and two cameras; these limitations remain part of the release claim.
 
 The validated range was pushed to the public `main` branch of
 `ikrrispatel/curbsense`. Release `v2.0.0` points to the validated implementation
-commit `0049c188925a9d08d57952320f1890d0a26ea187`, and public GitHub Actions run
-`49666773197` passed both the test and security jobs. The repository metadata
+commit `0049c188925a9d08d57952320f1890d0a26ea187`. The final public GitHub
+Actions run `49667833203` passed both the test and security jobs on the
+full-history Gitleaks workflow fix `48077ce`. The repository metadata
 description and seven prepared topics were applied. The profile README was
 updated in `ikrrispatel/ikrrispatel` at commit `f1a6645` with the evidence-backed
 CurbSense row; no unsupported stack or pin claims were added.
+
+The preceding docs-only run `49667553747` failed only because a shallow
+checkout could not resolve the pushed parent range; no secret was reported.
 
 The only external warning observed was GitHub's non-blocking Node.js 20
 deprecation annotation for existing third-party actions. The Trivy action
@@ -38,9 +42,10 @@ reference was corrected from the invalid unprefixed `0.28.0` to the published
 ## Exact local commits
 
 The implementation release tag points to `0049c18`; final local release-status
-evidence is recorded in `128e5aa`:
+evidence is recorded in the later documentation checkpoint:
 
 ```text
+48077ce fix(ci): fetch history for gitleaks
 128e5aa docs(release): record public v2.0.0 publication
 0049c18 fix(ci): pin existing trivy action release
 3c473b3 chore(hygiene): ignore build metadata
