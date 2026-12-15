@@ -1,0 +1,18 @@
+{
+  "stage": "advanced",
+  "status": "in_progress",
+  "critical_findings": ["implementation_pending"],
+  "evidence": {
+    "acceptance": {"status": "pending", "path": ".projectforge/PLAN.md", "result": "Acceptance criteria defined; implementation pending."},
+    "reference_analysis": {"status": "pass", "path": "references/REFERENCE_ANALYSIS.md", "result": "Engineering and dataset references compared with license boundaries."},
+    "license_review": {"status": "pass", "path": "references/REFERENCE_ANALYSIS.md", "result": "No reference code or dataset bytes copied; CNRPark use is documented."},
+    "dependencies": {"status": "pending", "path": "requirements.txt", "result": "Dependency pinning pending implementation environment."},
+    "tests": {"status": "pending", "path": ".projectforge/STATUS.md", "result": "Legacy baseline passes; V2 tests pending."},
+    "security": {"status": "pass", "path": ".projectforge/STATUS.md", "result": "Historical Gitleaks scan clean; full scans pending after implementation."},
+    "benchmarks": {"status": "pending", "path": "reports/", "result": "Benchmark pending."},
+    "review": {"status": "pending", "path": ".projectforge/STATUS.md", "result": "Independent review pending."},
+    "documentation": {"status": "pending", "path": "README.md", "result": "V2 documentation pending."},
+    "ci": {"status": "pending", "path": ".github/workflows/ci.yml", "result": "CI update pending."},
+    "domain_validation": {"status": "pending", "path": "reports/", "result": "Held-out camera evaluation pending."}
+  }
+}
