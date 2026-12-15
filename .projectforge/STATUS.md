@@ -2,7 +2,7 @@
 
 ## Current phase
 
-Reference research, data pipeline, CV core, evaluation, API/UI, documentation, review, and local release preparation complete; external publication is blocked by authentication.
+Reference research, data pipeline, CV core, evaluation, API/UI, documentation, review, local release preparation, and the portfolio gate are complete; external publication is blocked by authentication.
 
 ## Completed validations
 
@@ -19,7 +19,9 @@ Reference research, data pipeline, CV core, evaluation, API/UI, documentation, r
 - Gitleaks current history scan: clean.
 - Final local hardening commit: `3bd986c` (`fix(release): harden security gates and record review`).
 - Local release-readiness evidence commit: `891a202` (`docs(status): close portfolio release evidence`).
-- Milestone commit trace: M0 `50a3a57`; M1 `547148c`; M2/M3/M4 `eff1792`; M5 `125dd70`; M6/M7 `3bd986c`; M8 `891a202`.
+- Quality-gate remediation commit: `ad14bde` (`fix(build): make package and quality gate reproducible`).
+- Final portfolio gate: pass; milestone ledger, git diff, Ruff, pytest, Gitleaks, Trivy, Semgrep, and quality manifest all passed.
+- Milestone commit trace: M0 `50a3a57`; M1 `547148c`; M2/M3/M4 `eff1792`; M5 `125dd70`; M6 `ad14bde`; M7 `3bd986c`; M8 `891a202`.
 - Independent review: no unresolved critical/high code findings; accepted limitations are source-timezone ambiguity, patch-level rather than full-frame scope, and one-location/two-camera generalization.
 
 ## Open blockers
@@ -31,4 +33,4 @@ Reference research, data pipeline, CV core, evaluation, API/UI, documentation, r
 
 ## Next action
 
-The local portfolio gate is the next validation command. After it passes, re-authenticate `gh` and push/verify the exact commits; profile synchronization is prepared but not applied while authentication is invalid.
+Re-authenticate `gh`, push/verify the exact commits, and apply only the prepared profile-sync recommendations. Until then, the project remains locally portfolio-ready but unpublished.
