@@ -111,5 +111,5 @@ def openai_compatible(task: dict[str, Any], root: Path) -> RunnerResult:
         content = payload["choices"][0]["message"]["content"]
         usage = payload.get("usage", {})
         return RunnerResult(content, "ok", int((time.monotonic() - started) * 1000), model=model, model_version=model, settings=settings, tokens={"input": usage.get("prompt_tokens", 0), "output": usage.get("completion_tokens", 0)})
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001 - provider failures must become bounded runner results
         return RunnerResult(None, "runner_error", int((time.monotonic() - started) * 1000), _safe_error(f"{type(exc).__name__}: {exc}", key, url), model, model, settings)

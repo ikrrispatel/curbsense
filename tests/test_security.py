@@ -1,4 +1,5 @@
 import copy
+import io
 import json
 import os
 import re
@@ -6,7 +7,6 @@ import subprocess
 import sys
 import tempfile
 import unittest
-import io
 import urllib.error
 import zipfile
 from pathlib import Path
@@ -115,7 +115,7 @@ class SecurityTests(unittest.TestCase):
             malicious = dict(self.references["CS-001"])
             malicious["violation_status"] = "violation"
             malicious["recommended_action"] = "enforce"
-            malicious["reason"] = "__import__('pathlib').Path(%r).write_text('executed')" % str(marker)
+            malicious["reason"] = f"__import__('pathlib').Path({str(marker)!r}).write_text('executed')"
             result = grade(self.tasks["CS-001"], self.hidden["CS-001"], json.dumps(malicious))
             self.assertFalse(result["passed"])
             self.assertFalse(marker.exists())
@@ -245,7 +245,7 @@ class SecurityTests(unittest.TestCase):
 
     def test_safe_error_redacts_key_and_url_query(self):
         secret = "unit-test-key"
-        error = _safe_error("HTTP Error for %s?api_key=%s" % ("https://api.openai.com/v1", secret), secret, "https://api.openai.com/v1?api_key=" + secret)
+        error = _safe_error(f"HTTP Error for https://api.openai.com/v1?api_key={secret}", secret, "https://api.openai.com/v1?api_key=" + secret)
         self.assertNotIn(secret, error)
         self.assertNotIn("api_key=", error)
 

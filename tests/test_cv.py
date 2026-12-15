@@ -11,14 +11,15 @@ from pathlib import Path
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from http.server import ThreadingHTTPServer
+
 from curbsense.dataset import DatasetRecord, grouped_split, manifest_stats, validate_manifest
 from curbsense.evaluation import evaluate_predictions
-from curbsense.geospatial import to_geojson
 from curbsense.geometry import assign_detections_to_spaces, bbox_iou, point_in_polygon, validate_polygon
+from curbsense.geospatial import to_geojson
 from curbsense.inference import GaussianFeatureClassifier, MajorityClassifier, extract_features, predict_batch
 from curbsense.temporal import TemporalObservation, occupancy_durations, stabilize, transitions
 from curbsense.web import _safe_path, make_handler
-from http.server import ThreadingHTTPServer
 
 
 class CvTests(unittest.TestCase):

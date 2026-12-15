@@ -8,9 +8,9 @@ not silently discarded.
 
 from __future__ import annotations
 
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from math import isfinite
-from typing import Iterable, Sequence
 
 Point = tuple[float, float]
 BBox = tuple[float, float, float, float]

@@ -35,7 +35,7 @@ def sha256(value: Any) -> str:
 
 
 def parse_timestamp(value: str) -> datetime:
-    parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    parsed = datetime.fromisoformat(value)
     if parsed.tzinfo is None:
         raise ValueError(f"timestamp lacks timezone: {value}")
     return parsed

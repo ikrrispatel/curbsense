@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import math
 import statistics
+from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Iterable
 
 from .dataset import DatasetRecord
 
@@ -69,7 +69,7 @@ def extract_features(path: Path, size: tuple[int, int] = (64, 64)) -> ImageFeatu
 class MajorityClassifier:
     name = "majority-v1"
 
-    def fit(self, records: Iterable[DatasetRecord], _root: Path) -> "MajorityClassifier":
+    def fit(self, records: Iterable[DatasetRecord], _root: Path) -> MajorityClassifier:
         values = list(records)
         if not values:
             raise ValueError("cannot fit on empty records")
@@ -95,7 +95,7 @@ class GaussianFeatureClassifier:
 
     name = "gaussian-features-v1"
 
-    def fit(self, records: Iterable[DatasetRecord], root: Path) -> "GaussianFeatureClassifier":
+    def fit(self, records: Iterable[DatasetRecord], root: Path) -> GaussianFeatureClassifier:
         values = list(records)
         if not values:
             raise ValueError("cannot fit on empty records")

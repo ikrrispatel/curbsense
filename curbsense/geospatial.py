@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import json
 import math
+from collections.abc import Iterable
 from pathlib import Path
-from typing import Iterable
 
 
 def to_geojson(spaces: Iterable[dict], output_path: Path | None = None) -> dict:

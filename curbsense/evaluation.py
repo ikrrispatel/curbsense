@@ -6,7 +6,7 @@ import math
 import random
 import statistics
 from collections import Counter
-from typing import Iterable
+from collections.abc import Iterable
 
 from .dataset import DatasetRecord
 from .inference import OccupancyPrediction

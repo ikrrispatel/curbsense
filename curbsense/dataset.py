@@ -7,10 +7,10 @@ import hashlib
 import json
 import re
 from collections import Counter
+from collections.abc import Iterable
 from dataclasses import asdict, dataclass
 from datetime import datetime
 from pathlib import Path
-from typing import Iterable
 
 try:
     from PIL import Image
@@ -58,7 +58,7 @@ def validate_image(path: Path, max_bytes: int = 20 * 1024 * 1024, max_pixels: in
             image.verify()
         with Image.open(path) as image:
             width, height = image.size
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001 - image decoders expose varied malformed-input exceptions
         return 0, 0, errors + [f"invalid_image:{type(exc).__name__}"]
     if width * height > max_pixels:
         errors.append("image_too_large")

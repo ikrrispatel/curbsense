@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import datetime
-from typing import Iterable
+from itertools import pairwise
 
 
 @dataclass(frozen=True)
@@ -39,7 +40,7 @@ def transitions(observations: Iterable[TemporalObservation]) -> list[dict]:
     changes = []
     for space_id, values in grouped.items():
         values.sort(key=lambda item: datetime.fromisoformat(item.timestamp))
-        for previous, current in zip(values, values[1:]):
+        for previous, current in pairwise(values):
             if previous.label != current.label:
                 changes.append({"space_id": space_id, "from": previous.label, "to": current.label, "at": current.timestamp})
     return changes

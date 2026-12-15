@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Explicitly build the checked-in manifest; validation itself is side-effect-free."""
 from __future__ import annotations
+
 import json
 import sys
 from pathlib import Path
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from curbsense.schema import load_tasks, sha256, visible_packet
 

@@ -81,11 +81,7 @@ def derive_decision(task: dict[str, Any]) -> dict[str, Any]:
                     violation = "no_violation"
                 else:
                     payments = [item for item in _evidence(task, "payment") if item.get("payment_event_time") and parse_timestamp(item["payment_event_time"]) <= decision_time and (not item.get("valid_until") or decision_time <= parse_timestamp(item["valid_until"]))]
-                    if payments:
-                        violation = "no_violation"
-                    elif any(item.get("ocr_confidence", 1) < rules.get("ocr_confidence_threshold", 0) for item in _evidence(task, "ocr")) and camera:
-                        violation = "no_violation"
-                    elif zone.get("zone_status") == "passenger_loading" and int(zone.get("limit_seconds", 0)) > 0:
+                    if payments or any(item.get("ocr_confidence", 1) < rules.get("ocr_confidence_threshold", 0) for item in _evidence(task, "ocr")) and camera or zone.get("zone_status") == "passenger_loading" and int(zone.get("limit_seconds", 0)) > 0:
                         violation = "no_violation"
                     elif zone.get("prohibits_parking"):
                         violation = "violation"

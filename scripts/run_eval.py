@@ -48,7 +48,7 @@ def main() -> int:
                 "settings": runner_result.settings,
                 "normalized_output_hash": sha256(normalized) if normalized is not None else None,
                 "deterministic_grade_hash": deterministic_grade,
-                "volatile_execution": {"timestamp": dt.datetime.now(dt.timezone.utc).isoformat(), "latency_ms": latency},
+                "volatile_execution": {"timestamp": dt.datetime.now(dt.UTC).isoformat(), "latency_ms": latency},
                 "environment": {"python": platform.python_version(), "platform": platform.platform()},
                 "tokens": runner_result.tokens, "status": runner_result.status,
                 "runner_error": runner_result.error, "raw_output": runner_result.raw_output,

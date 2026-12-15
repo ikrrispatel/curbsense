@@ -48,7 +48,7 @@ def make_handler(data_root: Path, manifest_path: Path):
             self.end_headers()
             self.wfile.write(body)
 
-        def do_GET(self) -> None:  # noqa: N802
+        def do_GET(self) -> None:
             route = urlparse(self.path).path
             if route == "/":
                 body = INDEX_HTML.encode("utf-8")
@@ -64,7 +64,7 @@ def make_handler(data_root: Path, manifest_path: Path):
             else:
                 self._json({"error": "not found"}, 404)
 
-        def do_POST(self) -> None:  # noqa: N802
+        def do_POST(self) -> None:
             if urlparse(self.path).path != "/api/infer":
                 self._json({"error": "not found"}, 404)
                 return
@@ -79,7 +79,7 @@ def make_handler(data_root: Path, manifest_path: Path):
                 path = _safe_path(data_root, relative)
                 prediction = model.predict(path, relative)
                 self._json({"image_path": prediction.image_path, "predicted_label": prediction.predicted_label, "occupied_probability": prediction.occupied_probability, "confidence": prediction.confidence, "abstained": prediction.abstained, "latency_ms": prediction.latency_ms, "model": prediction.model})
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001 - API boundary returns bounded client errors
                 self._json({"error": str(exc)[:300]}, 400)
 
         def log_message(self, *_args) -> None:
