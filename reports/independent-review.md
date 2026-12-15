@@ -7,6 +7,7 @@ Review date: 2026-12-15. The delegated review agent timed out without a result, 
 | Severity | Finding | Resolution/evidence |
 |---|---|---|
 | High, remediated | Pillow 11.3.0 was flagged by the current Trivy database with fixed versions beginning at 13.0.0. | Upgraded and pinned Pillow 13.0.0 in `requirements.txt` and `pyproject.toml`; Trivy now reports 0 HIGH/CRITICAL vulnerabilities. |
+| Medium, remediated | The final filesystem scan identified a pytest advisory with a fixed version at 9.0.3. | Upgraded and pinned pytest 9.0.3 in `requirements.txt`, `pyproject.toml`, and `uv.lock`; rerun the full test and security gates. |
 | Medium, accepted limitation | CNRPark patch data provides local wall-clock timestamps without a source timezone. | Syntax is normalized to ISO-like strings, no timezone is fabricated, and the limitation is recorded in `reports/cnrpark-provenance.json`. |
 | Medium, accepted limitation | The downloaded subset is per-slot patches, not full-frame vehicle detections; geometry is therefore not claimed as a measured CNRPark result. | Geometry is independently unit-tested and exposed for future full-frame annotations; README and reference analysis state the boundary. |
 | Medium, accepted limitation | Two cameras share one parking location, so the held-out fold is camera generalization, not geographic/city generalization. | Grouped split, fold metrics, and limitation are included in `reports/cnrpark-evaluation.json` and README. |
