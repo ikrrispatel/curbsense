@@ -18,6 +18,7 @@ Reference research, data pipeline, CV core, evaluation, API/UI, documentation, r
 - Trivy filesystem scan after Pillow 13.0.0 upgrade: 0 HIGH/CRITICAL vulnerabilities in requirements.txt.
 - Gitleaks current history scan: clean.
 - Final local hardening commit: `3bd986c` (`fix(release): harden security gates and record review`).
+- Local release-readiness evidence commit: `891a202` (`docs(status): close portfolio release evidence`).
 - Independent review: no unresolved critical/high code findings; accepted limitations are source-timezone ambiguity, patch-level rather than full-frame scope, and one-location/two-camera generalization.
 
 ## Open blockers
