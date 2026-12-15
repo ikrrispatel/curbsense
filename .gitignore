@@ -4,6 +4,7 @@ graphify-out/
 data/
 __pycache__/
 *.pyc
+*.egg-info/
 # Local secrets and credential files
 .env
 .env.*
