@@ -1,1 +1,7 @@
-# Core evaluator is Python standard library only.
+# Runtime image validation and CPU inference. The legacy evaluator remains
+# standard library only; Pillow is the only runtime addition for real images.
+Pillow==13.0.0
+
+# Reproducible local quality gate.
+pytest==8.4.2
+ruff==0.14.10
