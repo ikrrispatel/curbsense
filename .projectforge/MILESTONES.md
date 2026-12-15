@@ -8,9 +8,9 @@
 | M3 | Occupancy inference and abstention | yes | committed | Real-PNG feature-model tests; invalid-image handling | eff1792 | Shared with M2/M4 because core CV primitives are inseparable from their tests. |
 | M4 | Evaluation, calibration, cost thresholds, temporal analytics | yes | committed | `reports/cnrpark-evaluation.json`; metric and temporal tests | eff1792 | Shared with M2/M3 because core CV primitives are inseparable from their tests. |
 | M5 | Image-space geospatial export, API, and evidence UI | yes | committed | GeoJSON tests; loopback API integration test | 125dd70 | API/UI and evidence artifacts are one runnable surface. |
-| M6 | Performance, security, CI, documentation | yes | committed | `reports/cnrpark-benchmark.json`; Gitleaks; Trivy; Ruff; pytest; Semgrep | pending | Final security and release hardening checkpoint. |
-| M7 | Independent review and remediation | yes | committed | `reports/independent-review.md`; final regression and scan rerun | pending | Review evidence is a distinct release gate. |
-| M8 | Publication preparation and profile sync | yes | planned | Portfolio/publication gate; GitHub verification | pending | External release actions require their own evidence. |
+| M6 | Performance, security, CI, documentation | yes | committed | `reports/cnrpark-benchmark.json`; Gitleaks; Trivy; Ruff; pytest; Semgrep | 3bd986c | Final security and release hardening checkpoint. |
+| M7 | Independent review and remediation | yes | committed | `reports/independent-review.md`; final regression and scan rerun | 3bd986c | Review evidence is a distinct release gate and shares the hardening commit with M6. |
+| M8 | Publication preparation and profile sync | yes | committed | `reports/release-readiness.md`; root `reports/profile-sync/2026-12-15-curbsense-v2.md`; authenticated GitHub check | 3bd986c | Local release and profile evidence are complete; external publication remains blocked by invalid GitHub authentication. |
 
 ## Non-applicable rows
 

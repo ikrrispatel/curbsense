@@ -17,7 +17,7 @@
     "reference_analysis": {"status": "pass", "evidence": ["references/REFERENCE_ANALYSIS.md"], "result": "Engineering and dataset references compared with license boundaries."},
     "license_review": {"status": "pass", "evidence": ["references/REFERENCE_ANALYSIS.md", "ATTRIBUTION.md"], "result": "No reference code or dataset bytes copied; source terms and attribution recorded."},
     "dependencies": {"status": "pass", "evidence": ["requirements.txt", "pyproject.toml", "reports/independent-review.md"], "result": "Pinned Pillow 13.0.0, pytest, and Ruff; Trivy reports zero HIGH/CRITICAL findings."},
-    "tests": {"status": "pass", "evidence": ["tests", "reports/independent-review.md"], "result": "31 tests pass; loopback API test passes when explicitly enabled outside the sandbox."},
+    "tests": {"status": "pass", "evidence": ["tests", "reports/independent-review.md"], "result": "32 tests collected; 31 pass by default and the optional loopback API test passes when explicitly enabled outside the sandbox."},
     "security": {"status": "pass", "evidence": ["reports/independent-review.md", "semgrep.yml"], "result": "Gitleaks clean, Semgrep 0 findings, Trivy 0 HIGH/CRITICAL findings."},
     "benchmarks": {"status": "pass", "evidence": ["reports/cnrpark-benchmark.json"], "result": "250-image Apple Silicon benchmark with p50/p95/p99 and throughput."},
     "review": {"status": "pass", "evidence": ["reports/independent-review.md"], "result": "Manual independent review completed; critical/high findings resolved or explicitly accepted as limitations."},

@@ -2,21 +2,23 @@
 
 ## Current phase
 
-Reference research, data pipeline, CV core, evaluation, API/UI, and documentation implemented; release validation in progress.
+Reference research, data pipeline, CV core, evaluation, API/UI, documentation, review, and local release preparation complete; external publication is blocked by authentication.
 
 ## Completed validations
 
 - Historical Gitleaks scan: 10 commits, no leaks.
-- Baseline `sh scripts/test_all`: pass; 26 tests pass.
+- Baseline `sh scripts/test_all`: pass; legacy harness remains green.
 - Graphify AST-only map: 156 nodes, 372 edges, 10 communities.
 - Repomix sandbox pack: 61 files, 20,030 compressed tokens.
 - Host preflight: Python 3.15.3 arm64, Apple Silicon, 145 GiB free, Docker 29.9.2.
 - Local CNRPark manifest: 12,584 records; occupied 8,402; vacant 4,182; cameras A/B; validation errors 0.
 - Held-out evaluation: Gaussian feature model accuracy 0.825 (camera B) and 0.912 (camera A); majority baseline 0.746 and 0.587.
 - Benchmark: 250-image sample, p50 2.426 ms, p95 2.552 ms, p99 2.670 ms, 408.2 images/s on Apple Silicon arm64.
-- Focused tests: 31 passed, 1 loopback API test skipped by default; loopback test passed when explicitly enabled outside sandbox.
+- Focused tests: `sh scripts/test_all` reports 31 passed and 1 optional loopback API test skipped by default; the loopback test passed when explicitly enabled outside the sandbox, for 32 collected tests.
 - Trivy filesystem scan after Pillow 13.0.0 upgrade: 0 HIGH/CRITICAL vulnerabilities in requirements.txt.
 - Gitleaks current history scan: clean.
+- Final local hardening commit: `3bd986c` (`fix(release): harden security gates and record review`).
+- Independent review: no unresolved critical/high code findings; accepted limitations are source-timezone ambiguity, patch-level rather than full-frame scope, and one-location/two-camera generalization.
 
 ## Open blockers
 
@@ -27,4 +29,4 @@ Reference research, data pipeline, CV core, evaluation, API/UI, and documentatio
 
 ## Next action
 
-Run the complete ProjectForge portfolio gate, record the final commit, then attempt authenticated GitHub release checks; profile synchronization remains downstream of authentication.
+The local portfolio gate is the next validation command. After it passes, re-authenticate `gh` and push/verify the exact commits; profile synchronization is prepared but not applied while authentication is invalid.
