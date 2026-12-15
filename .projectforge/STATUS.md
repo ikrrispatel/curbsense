@@ -19,6 +19,7 @@ Reference research, data pipeline, CV core, evaluation, API/UI, documentation, r
 - Gitleaks current history scan: clean.
 - Final local hardening commit: `3bd986c` (`fix(release): harden security gates and record review`).
 - Local release-readiness evidence commit: `891a202` (`docs(status): close portfolio release evidence`).
+- Milestone commit trace: M0 `50a3a57`; M1 `547148c`; M2/M3/M4 `eff1792`; M5 `125dd70`; M6/M7 `3bd986c`; M8 `891a202`.
 - Independent review: no unresolved critical/high code findings; accepted limitations are source-timezone ambiguity, patch-level rather than full-frame scope, and one-location/two-camera generalization.
 
 ## Open blockers
