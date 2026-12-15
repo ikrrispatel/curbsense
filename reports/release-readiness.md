@@ -42,7 +42,7 @@ reference was corrected from the invalid unprefixed `0.28.0` to the published
 ## Exact local commits
 
 The implementation release tag points to `0049c18`; final local release-status
-evidence is recorded in the later documentation checkpoint:
+evidence is recorded in documentation checkpoint `2b833f6`:
 
 ```text
 48077ce fix(ci): fetch history for gitleaks
