@@ -1,6 +1,6 @@
 {
   "stage": "portfolio",
-  "status": "ready_for_publication_pending_authentication",
+  "status": "published_v2.0.0",
   "domain": "computer vision, applied machine learning, geospatial analytics",
   "complexity": "advanced",
   "critical_findings": [],
@@ -23,6 +23,7 @@
     "review": {"status": "pass", "evidence": ["reports/independent-review.md"], "result": "Manual independent review completed; critical/high findings resolved or explicitly accepted as limitations."},
     "documentation": {"status": "pass", "evidence": ["README.md", "ARCHITECTURE.md", "docs/INTERVIEW_PREP.md"], "result": "User-facing setup, architecture, attribution, limitations, and interview notes are complete."},
     "ci": {"status": "pass", "evidence": [".github/workflows/ci.yml"], "result": "CI covers validation, mock regression, Ruff, pytest, pinned Semgrep, Gitleaks, and Trivy."},
-    "domain_validation": {"status": "pass", "evidence": ["reports/cnrpark-evaluation.json", "reports/cnrpark-provenance.json"], "result": "12,584 real CNRPark patches evaluated on two deterministic camera-held-out folds with explicit limitations."}
+    "domain_validation": {"status": "pass", "evidence": ["reports/cnrpark-evaluation.json", "reports/cnrpark-provenance.json"], "result": "12,584 real CNRPark patches evaluated on two deterministic camera-held-out folds with explicit limitations."},
+    "publication": {"status": "pass", "evidence": ["reports/release-readiness.md", ".github/workflows/ci.yml"], "result": "Public v2.0.0 release and successful Actions run 49666773197 verified."}
   }
 }

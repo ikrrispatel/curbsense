@@ -2,7 +2,7 @@
 
 ## Current phase
 
-Reference research, data pipeline, CV core, evaluation, API/UI, documentation, review, local release preparation, and the portfolio gate are complete; external publication is blocked by authentication.
+Reference research, data pipeline, CV core, evaluation, API/UI, documentation, review, portfolio gate, public release, and profile synchronization are complete.
 
 ## Completed validations
 
@@ -21,16 +21,17 @@ Reference research, data pipeline, CV core, evaluation, API/UI, documentation, r
 - Local release-readiness evidence commit: `891a202` (`docs(status): close portfolio release evidence`).
 - Quality-gate remediation commit: `ad14bde` (`fix(build): make package and quality gate reproducible`).
 - Final portfolio gate: pass; milestone ledger, git diff, Ruff, pytest, Gitleaks, Trivy, Semgrep, and quality manifest all passed.
-- Milestone commit trace: M0 `50a3a57`; M1 `547148c`; M2/M3/M4 `eff1792`; M5 `125dd70`; M6 `ad14bde`; M7 `3bd986c`; M8 `891a202`.
+- Public release: `v2.0.0` on `ikrrispatel/curbsense`, targeting `0049c18`; Actions run `49666773197` passed test and security jobs.
+- Repository metadata applied; profile README synchronized at `ikrrispatel/ikrrispatel` commit `f1a6645`.
+- Milestone commit trace: M0 `50a3a57`; M1 `547148c`; M2/M3/M4 `eff1792`; M5 `125dd70`; M6 `0049c18`; M7 `3bd986c`; M8 `891a202`.
 - Independent review: no unresolved critical/high code findings; accepted limitations are source-timezone ambiguity, patch-level rather than full-frame scope, and one-location/two-camera generalization.
 
-## Open blockers
+## Remaining notes
 
-- GitHub CLI token is invalid and API access failed; publication requires documented re-authentication before push/release.
 - No Codebase Memory project index exists and the exposed toolset has no index operation.
 - Graphify semantic extraction is unavailable without a configured approved key; AST-only evidence is retained.
-- Host Semgrep required elevated certificate/log permissions; repository-local `semgrep.yml` passed with 0 findings and CI pins Semgrep 1.189.0.
+- GitHub reports non-blocking Node.js 20 deprecation annotations for existing third-party Actions; both jobs passed.
 
 ## Next action
 
-Re-authenticate `gh`, push/verify the exact commits, and apply only the prepared profile-sync recommendations. Until then, the project remains locally portfolio-ready but unpublished.
+No release blocker remains. Recheck contribution propagation after GitHub's normal delay; future CurbSense work should target multi-site/full-frame generalization rather than overstating the current patch-level evidence.

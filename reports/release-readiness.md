@@ -1,6 +1,6 @@
 # CurbSense V2 release readiness
 
-Prepared 2026-12-15 for the local portfolio gate.
+Prepared 2026-12-15 after the local portfolio gate and public release.
 
 ## Local release decision
 
@@ -20,19 +20,30 @@ city-scale or full-frame parking detection. The source timestamp timezone is
 unknown, the released dataset is patch-level, and the evaluation contains one
 location and two cameras; these limitations remain part of the release claim.
 
-## External publication blocker
+## Public release verification
 
-The target repository is `ikrrispatel/curbsense`. `gh auth status` reports an
-invalid GitHub token and authenticated API access fails. No push, release, or
-profile mutation is claimed or attempted after that check. The exact owner
-action is to re-authenticate GitHub CLI, then push `main`, verify Actions and
-release status, and apply only the prepared profile-sync recommendations.
+The validated range was pushed to the public `main` branch of
+`ikrrispatel/curbsense`. Release `v2.0.0` points to the validated implementation
+commit `0049c188925a9d08d57952320f1890d0a26ea187`, and public GitHub Actions run
+`49666773197` passed both the test and security jobs. The repository metadata
+description and seven prepared topics were applied. The profile README was
+updated in `ikrrispatel/ikrrispatel` at commit `f1a6645` with the evidence-backed
+CurbSense row; no unsupported stack or pin claims were added.
+
+The only external warning observed was GitHub's non-blocking Node.js 20
+deprecation annotation for existing third-party actions. The Trivy action
+reference was corrected from the invalid unprefixed `0.28.0` to the published
+`v0.36.0` tag before the successful run.
 
 ## Exact local commits
 
-The implementation range ends at `3bd986c`:
+The implementation and release-preparation range ends at `0049c18`:
 
 ```text
+0049c18 fix(ci): pin existing trivy action release
+3c473b3 chore(hygiene): ignore build metadata
+864ee64 docs(status): record passing portfolio gate
+ad14bde fix(build): make package and quality gate reproducible
 3bd986c fix(release): harden security gates and record review
 125dd70 feat(app): add local evidence API benchmarks and documentation
 eff1792 feat(cv): add occupancy inference geometry and evaluation
