@@ -43,7 +43,7 @@ The run recorded in `reports/cnrpark-evaluation.json` used the publisher-linked 
 | Majority / B | 0.746 | 0.500 | 0.854 | 0.000 | 1.000 | 0.000 | 0.215 | 0.159 |
 | Majority / A | 0.587 | 0.500 | 0.740 | 0.000 | 1.000 | 0.000 | 0.268 | 0.159 |
 
-The feature model is better than the majority baseline on these held-out folds, but the fold gap is itself evidence of camera dependence. These metrics are measured on this dataset and protocol only; they are not a guarantee of deployment behavior. Bootstrap intervals, confusion matrices, calibration bins, latency, and threshold tables are in the JSON report.
+The feature model is better than the majority baseline on these held-out folds, but the fold gap is itself evidence of camera dependence. Accuracy and confusion metrics use classified outputs; the `unknown` rate is reported separately. These metrics are measured on this dataset and protocol only; they are not a guarantee of deployment behavior. Bootstrap intervals, confusion matrices, calibration bins, latency, and threshold tables are in the JSON report.
 
 ## Architecture
 
@@ -83,7 +83,7 @@ sh scripts/test_all
 .venv/bin/ruff check curbsense scripts tests
 .venv/bin/pytest -q
 gitleaks git --redact --report-format json --report-path /tmp/curbsense-gitleaks.json
-semgrep scan --config .semgrep.yml --error curbsense scripts tests
+semgrep scan --config semgrep.yml --error curbsense scripts tests
 trivy fs --scanners vuln,secret,misconfig --exit-code 1 .
 ```
 

@@ -1,18 +1,28 @@
 {
-  "stage": "advanced",
-  "status": "in_progress",
-  "critical_findings": ["implementation_pending"],
+  "stage": "portfolio",
+  "status": "ready_for_publication_pending_authentication",
+  "domain": "computer vision, applied machine learning, geospatial analytics",
+  "complexity": "advanced",
+  "critical_findings": [],
+  "acceptance_criteria": [
+    {"id": "dataset", "description": "Real licensed-source imagery is ingested into a validated, leakage-safe manifest without committing data bytes.", "status": "pass", "evidence": ["reports/cnrpark-provenance.json", "curbsense/dataset.py"]},
+    {"id": "inference", "description": "CPU occupancy inference provides occupied, vacant, unknown, confidence, and batch behavior.", "status": "pass", "evidence": ["curbsense/inference.py", "tests/test_cv.py"]},
+    {"id": "geometry", "description": "Deterministic spatial algorithms handle polygon validation, boundaries, IoU, and conflicting assignments.", "status": "pass", "evidence": ["curbsense/geometry.py", "tests/test_cv.py"]},
+    {"id": "evaluation", "description": "Held-out camera metrics, calibration, cost sensitivity, temporal evidence, and performance are recorded.", "status": "pass", "evidence": ["reports/cnrpark-evaluation.json", "reports/cnrpark-benchmark.json"]},
+    {"id": "application", "description": "The local API/UI and image-space export run on actual image paths with resource/path bounds.", "status": "pass", "evidence": ["curbsense/web.py", "tests/test_cv.py", "curbsense/geospatial.py"]},
+    {"id": "safety", "description": "Legacy harness security boundaries are preserved and new scans report no blocking findings.", "status": "pass", "evidence": ["tests/test_security.py", "reports/independent-review.md"]},
+    {"id": "documentation", "description": "Architecture, provenance, limitations, interview preparation, and resume evidence are documented.", "status": "pass", "evidence": ["README.md", "ARCHITECTURE.md", "docs/INTERVIEW_PREP.md", "reports/resume-evidence.md"]}
+  ],
   "evidence": {
-    "acceptance": {"status": "pending", "path": ".projectforge/PLAN.md", "result": "Acceptance criteria defined; implementation pending."},
-    "reference_analysis": {"status": "pass", "path": "references/REFERENCE_ANALYSIS.md", "result": "Engineering and dataset references compared with license boundaries."},
-    "license_review": {"status": "pass", "path": "references/REFERENCE_ANALYSIS.md", "result": "No reference code or dataset bytes copied; CNRPark use is documented."},
-    "dependencies": {"status": "pending", "path": "requirements.txt", "result": "Dependency pinning pending implementation environment."},
-    "tests": {"status": "pending", "path": ".projectforge/STATUS.md", "result": "Legacy baseline passes; V2 tests pending."},
-    "security": {"status": "pass", "path": ".projectforge/STATUS.md", "result": "Historical Gitleaks scan clean; full scans pending after implementation."},
-    "benchmarks": {"status": "pending", "path": "reports/", "result": "Benchmark pending."},
-    "review": {"status": "pending", "path": ".projectforge/STATUS.md", "result": "Independent review pending."},
-    "documentation": {"status": "pending", "path": "README.md", "result": "V2 documentation pending."},
-    "ci": {"status": "pending", "path": ".github/workflows/ci.yml", "result": "CI update pending."},
-    "domain_validation": {"status": "pending", "path": "reports/", "result": "Held-out camera evaluation pending."}
+    "reference_analysis": {"status": "pass", "evidence": ["references/REFERENCE_ANALYSIS.md"], "result": "Engineering and dataset references compared with license boundaries."},
+    "license_review": {"status": "pass", "evidence": ["references/REFERENCE_ANALYSIS.md", "ATTRIBUTION.md"], "result": "No reference code or dataset bytes copied; source terms and attribution recorded."},
+    "dependencies": {"status": "pass", "evidence": ["requirements.txt", "pyproject.toml", "reports/independent-review.md"], "result": "Pinned Pillow 13.0.0, pytest, and Ruff; Trivy reports zero HIGH/CRITICAL findings."},
+    "tests": {"status": "pass", "evidence": ["tests", "reports/independent-review.md"], "result": "31 tests pass; loopback API test passes when explicitly enabled outside the sandbox."},
+    "security": {"status": "pass", "evidence": ["reports/independent-review.md", "semgrep.yml"], "result": "Gitleaks clean, Semgrep 0 findings, Trivy 0 HIGH/CRITICAL findings."},
+    "benchmarks": {"status": "pass", "evidence": ["reports/cnrpark-benchmark.json"], "result": "250-image Apple Silicon benchmark with p50/p95/p99 and throughput."},
+    "review": {"status": "pass", "evidence": ["reports/independent-review.md"], "result": "Manual independent review completed; critical/high findings resolved or explicitly accepted as limitations."},
+    "documentation": {"status": "pass", "evidence": ["README.md", "ARCHITECTURE.md", "docs/INTERVIEW_PREP.md"], "result": "User-facing setup, architecture, attribution, limitations, and interview notes are complete."},
+    "ci": {"status": "pass", "evidence": [".github/workflows/ci.yml"], "result": "CI covers validation, mock regression, Ruff, pytest, pinned Semgrep, Gitleaks, and Trivy."},
+    "domain_validation": {"status": "pass", "evidence": ["reports/cnrpark-evaluation.json", "reports/cnrpark-provenance.json"], "result": "12,584 real CNRPark patches evaluated on two deterministic camera-held-out folds with explicit limitations."}
   }
 }

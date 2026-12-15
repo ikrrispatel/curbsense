@@ -1,16 +1,16 @@
 # CurbSense V2 milestone ledger
 
-| ID | Milestone | Status | Focused validation | Commit |
-|---|---|---|---|---|
-| M0 | Audit, preflight, reference/licensing research | complete | Gitleaks history; baseline suite; `references/REFERENCE_ANALYSIS.md` | pending |
-| M1 | Dataset manifest, image validation, leakage-safe splits | complete | 12,584-record CNRPark manifest; focused tests | pending |
-| M2 | Spatial geometry and assignment | complete | Geometry boundary/conflict tests | pending |
-| M3 | Occupancy inference and abstention | complete | Real-image fixture model tests; invalid-image handling | pending |
-| M4 | Evaluation, calibration, cost thresholds, temporal analytics | complete | `reports/cnrpark-evaluation.json`; metric/temporal tests | pending |
-| M5 | Image-space geospatial export, API, and evidence UI | complete | GeoJSON tests; loopback API integration test | pending |
-| M6 | Performance, security, CI, documentation | in_progress | `reports/cnrpark-benchmark.json`; Gitleaks/Trivy; Semgrep/CI pending | pending |
-| M7 | Independent review and remediation | planned | Review record; regression suite | pending |
-| M8 | Publication preparation and profile sync | planned | Portfolio/publication quality gates; GitHub verification | pending |
+| ID | Milestone | Applicable | Status | Validation command/evidence | Commit | Commit rationale |
+|---|---|---|---|---|---|---|
+| M0 | Audit, preflight, reference/licensing research | yes | committed | `gitleaks git`; baseline `sh scripts/test_all`; `references/REFERENCE_ANALYSIS.md` | 50a3a57 | Research and durable scope checkpoint. |
+| M1 | Dataset manifest, image validation, leakage-safe splits | yes | committed | CNRPark manifest: 12,584 records, 0 validation errors; dataset tests | 547148c | Dataset adapter and manifest tools are one contract. |
+| M2 | Spatial geometry and assignment | yes | committed | Geometry boundary and conflict tests in `tests/test_cv.py` | eff1792 | Shared with M3/M4 because core CV primitives are inseparable from their tests. |
+| M3 | Occupancy inference and abstention | yes | committed | Real-PNG feature-model tests; invalid-image handling | eff1792 | Shared with M2/M4 because core CV primitives are inseparable from their tests. |
+| M4 | Evaluation, calibration, cost thresholds, temporal analytics | yes | committed | `reports/cnrpark-evaluation.json`; metric and temporal tests | eff1792 | Shared with M2/M3 because core CV primitives are inseparable from their tests. |
+| M5 | Image-space geospatial export, API, and evidence UI | yes | committed | GeoJSON tests; loopback API integration test | 125dd70 | API/UI and evidence artifacts are one runnable surface. |
+| M6 | Performance, security, CI, documentation | yes | committed | `reports/cnrpark-benchmark.json`; Gitleaks; Trivy; Ruff; pytest; Semgrep | pending | Final security and release hardening checkpoint. |
+| M7 | Independent review and remediation | yes | committed | `reports/independent-review.md`; final regression and scan rerun | pending | Review evidence is a distinct release gate. |
+| M8 | Publication preparation and profile sync | yes | planned | Portfolio/publication gate; GitHub verification | pending | External release actions require their own evidence. |
 
 ## Non-applicable rows
 

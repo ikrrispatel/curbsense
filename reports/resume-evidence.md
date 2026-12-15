@@ -12,7 +12,7 @@ Python 3.13; Pillow; deterministic feature engineering; diagonal Gaussian classi
 
 - Built a reproducible parking-perception pipeline that ingests and validates 12,584 CNRPark occupancy patches across two cameras, producing SHA-256 manifests and camera-grouped splits to prevent near-duplicate leakage.
 - Implemented an independently authored CPU feature classifier and deterministic geometry/evaluation stack; on held-out cameras it measured 0.825–0.912 accuracy, 0.798–0.907 balanced accuracy, and explicit 0.043–0.084 abstention rates across the two folds.
-- Delivered calibration, false-vacant/false-occupied risk tables, past-only temporal analysis, image-space GeoJSON, and a path-restricted local API; benchmarked single-image inference at measured p50 2.51 ms and p99 2.60 ms on the recorded Apple Silicon host for a 250-image sample.
+- Delivered calibration, false-vacant/false-occupied risk tables, past-only temporal analysis, image-space GeoJSON, and a path-restricted local API; benchmarked single-image inference at measured p50 2.43 ms and p99 2.67 ms on the recorded Apple Silicon host for a 250-image sample.
 
 ## ATS keywords
 

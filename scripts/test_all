@@ -1,6 +1,8 @@
 #!/bin/sh
 set -eu
-python3 scripts/validate_tasks.py
-python3 scripts/run_eval.py --runner mock --trials 3 --output /tmp/curbsense-mock.json
-python3 scripts/report.py /tmp/curbsense-mock.json --markdown /tmp/curbsense-mock.md
-python3 -m unittest discover -s tests -v
+project_python="${CURBSENSE_PYTHON:-python3}"
+if [ -x ".venv/bin/python" ]; then project_python=".venv/bin/python"; fi
+"$project_python" scripts/validate_tasks.py
+"$project_python" scripts/run_eval.py --runner mock --trials 3 --output /tmp/curbsense-mock.json
+"$project_python" scripts/report.py /tmp/curbsense-mock.json --markdown /tmp/curbsense-mock.md
+"$project_python" -m unittest discover -s tests -v

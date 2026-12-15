@@ -1,0 +1,14 @@
+{
+  "dataset": "CNRPark",
+  "publisher_page": "https://cnrpark.it/",
+  "publisher_linked_asset": "https://github.com/fabiocarrara/deep-parking/releases/download/archive/CNRPark-Patches-150x150.zip",
+  "archive_bytes": 36596809,
+  "archive_sha256": "2dc9b13892595e599e1f5025ddcce08ef7287babbb978670580c60abd86c5fdb",
+  "local_records": 12584,
+  "labels": {"occupied": 8402, "vacant": 4182},
+  "cameras": ["A", "B"],
+  "source_timestamp_range": {"min": "2015-07-03T08:05:00", "max": "2015-07-08T18:05:00"},
+  "timestamp_note": "The source filenames provide local wall-clock timestamps without a timezone; CurbSense normalizes their syntax but does not invent a timezone.",
+  "redistribution": "Archive downloaded for local evaluation only; image bytes and extracted data are excluded from Git.",
+  "license_note": "CNRPark+EXT terms must be followed at use time; the repository records the published ODbL attribution finding and does not relicense or redistribute the archive."
+}

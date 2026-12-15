@@ -20,8 +20,8 @@ jobs:
       - run: python scripts/report.py /tmp/mock.json --markdown /tmp/mock.md
       - run: ruff check curbsense scripts tests
       - run: pytest -q
-      - run: python -m pip install semgrep
-      - run: semgrep scan --config .semgrep.yml --error curbsense scripts tests
+      - run: python -m pip install semgrep==1.189.0
+      - run: semgrep scan --config semgrep.yml --error curbsense scripts tests
 
   security:
     runs-on: ubuntu-latest
