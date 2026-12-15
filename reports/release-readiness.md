@@ -23,21 +23,23 @@ location and two cameras; these limitations remain part of the release claim.
 ## Public release verification
 
 The validated range was pushed to the public `main` branch of
-`ikrrispatel/curbsense`. Release `v2.0.0` points to the validated implementation
-commit `0049c188925a9d08d57952320f1890d0a26ea187`. The final public GitHub
-Actions run `49667833203` passed both the test and security jobs on the
-full-history Gitleaks workflow fix `48077ce`. The repository metadata
+`ikrrispatel/curbsense`. Release `v2.0.0` points to the implementation commit
+`0049c188925a9d08d57952320f1890d0a26ea187`; security patch release `v2.0.1`
+points to `babe942481fd4f19eaa064bac58315bf7d8ddc85`. Final public GitHub
+Actions run `49668595601` passed both the test and security jobs after the
+pytest upgrade. The repository metadata
 description and seven prepared topics were applied. The profile README was
 updated in `ikrrispatel/ikrrispatel` at commit `f1a6645` with the evidence-backed
 CurbSense row; no unsupported stack or pin claims were added.
 
-The preceding docs-only run `49667553747` failed only because a shallow
+The earlier docs-only run `49667553747` failed only because a shallow
 checkout could not resolve the pushed parent range; no secret was reported.
 
 The only external warning observed was GitHub's non-blocking Node.js 20
 deprecation annotation for existing third-party actions. The Trivy action
 reference was corrected from the invalid unprefixed `0.28.0` to the published
-`v0.36.0` tag before the successful run.
+`v0.36.0` tag before the successful run. Trivy now reports zero vulnerabilities
+in both `requirements.txt` and `uv.lock`.
 
 ## Exact local commits
 
@@ -45,6 +47,7 @@ The implementation release tag points to `0049c18`; final local release-status
 evidence is recorded in documentation checkpoint `2b833f6`:
 
 ```text
+babe942 fix(security): upgrade pytest to fixed release
 48077ce fix(ci): fetch history for gitleaks
 128e5aa docs(release): record public v2.0.0 publication
 0049c18 fix(ci): pin existing trivy action release

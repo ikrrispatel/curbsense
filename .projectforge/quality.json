@@ -24,6 +24,6 @@
     "documentation": {"status": "pass", "evidence": ["README.md", "ARCHITECTURE.md", "docs/INTERVIEW_PREP.md"], "result": "User-facing setup, architecture, attribution, limitations, and interview notes are complete."},
     "ci": {"status": "pass", "evidence": [".github/workflows/ci.yml"], "result": "CI covers validation, mock regression, Ruff, pytest, pinned Semgrep, Gitleaks, and Trivy."},
     "domain_validation": {"status": "pass", "evidence": ["reports/cnrpark-evaluation.json", "reports/cnrpark-provenance.json"], "result": "12,584 real CNRPark patches evaluated on two deterministic camera-held-out folds with explicit limitations."},
-    "publication": {"status": "pass", "evidence": ["reports/release-readiness.md", ".github/workflows/ci.yml"], "result": "Public v2.0.0 release and successful Actions run 49667833203 verified."}
+    "publication": {"status": "pass", "evidence": ["reports/release-readiness.md", ".github/workflows/ci.yml"], "result": "Public v2.0.0 implementation release, v2.0.1 security patch, and successful Actions run 49668595601 verified."}
   }
 }
